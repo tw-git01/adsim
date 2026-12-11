@@ -92,8 +92,8 @@ canvas.on~.gate{opacity:1}
 .gate:hover b::after{transform:translateX(2px) rotate(225deg);border-color:#fff}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #144be74d}70%,100%{box-shadow:0 0 0 13px #144be700}}
 .cap{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:15px;line-height:1;color:var(--muted);pointer-events:none}
-/* The three points hang under the left wing, the middle line and the right wing */
-.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1100px;margin:clamp(34px,6vh,56px) auto clamp(30px,5vh,46px);text-align:center}
+/* The four points, with a blue line between them: one row on laptops, two by two on tablets and narrow laptops, one under the other on phones */
+.points{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1100px;margin:clamp(34px,6vh,56px) auto clamp(30px,5vh,46px);text-align:center}
 .points h3{font-size:clamp(23px,1.95vw,28px);font-weight:500;letter-spacing:-.008em;line-height:1.25}
 .points p{font-size:18px;color:var(--muted);line-height:1.45;margin:5px auto 0;max-width:13.2em;text-wrap:balance}
 .points li+li{border-left:2px solid #9db8f7}
@@ -127,7 +127,7 @@ canvas.on~.gate{opacity:1}
 
 /* Trial */
 .pilot .wrap>div{text-align:center}
-.when{font-size:19px;color:var(--muted);margin-top:8px}
+.when{font-size:19px;color:var(--muted);margin-top:8px;text-wrap:balance}
 .pilot form{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;max-width:740px;margin:28px auto 0}
 .pilot label{display:grid;gap:6px;font-size:16px;color:#3a4a59;align-content:start}
 .pilot .full{grid-column:1/-1}
@@ -174,12 +174,21 @@ footer .word{font-size:20px;color:var(--ink)}
  .in{justify-self:end}.out{justify-self:start;background:#e9effd}
  .flow h3{font-size:20px;padding-bottom:9px}
  .rows>*{font-size:clamp(17px,1.3vw,18px);padding:5px 0}
- .points{margin:26px auto 30px;max-width:1080px}
- .points li{padding:2px 12px}
+ .points{margin:26px auto 30px;max-width:1240px}
+ /* headings end, and the lines under them start, at the same height */
+ .points li{padding:2px 14px;display:grid;grid-template-rows:subgrid;grid-row:span 2}
+ .points h3{text-wrap:balance;align-self:end}
  .points h3{font-size:21px;font-weight:600;letter-spacing:-.005em}
  .points p{font-size:17px;max-width:none;margin-top:4px}
  .viewer{height:clamp(340px,56vh,620px);margin-top:8px}
  .later{margin-top:22px}
+}
+/* narrow laptops: the four points two by two, as on tablets */
+@media(min-width:961px) and (max-width:1200px){
+ .points{grid-template-columns:repeat(2,minmax(0,1fr));max-width:980px}
+ .points li{padding:14px 12px 16px}
+ .points li:nth-child(odd){border-left:0}
+ .points li:nth-child(n+3){border-top:2px solid #9db8f7}
 }
 @media(min-width:1700px){.wrap{max-width:calc(1480px + 2*var(--pad))}.rap>.wrap,.cas>.wrap,.pilot>.wrap,.blog>.wrap{max-width:1480px}}
 @media(max-width:960px){
@@ -191,7 +200,6 @@ footer .word{font-size:20px;color:var(--ink)}
  h1{font-size:clamp(31px,5vw,44px);line-height:1.08}
  h2{font-size:clamp(20px,5.7vw,32px);font-weight:600;line-height:1.22;letter-spacing:-.012em}
  .lead{font-size:clamp(14.4px,4vw,19px);line-height:1.42;margin-top:8px}
- .lead span{display:block;text-wrap:balance}
  .rap>.wrap,.cas>.wrap{margin:0 12px;padding:20px 16px 28px}
  .pilot>.wrap,.blog>.wrap{margin:0 12px;padding:32px 16px 34px}
  .what b{font-size:22px;line-height:1.25}
@@ -203,9 +211,10 @@ footer .word{font-size:20px;color:var(--ink)}
  .pass{order:5;width:100%;height:min(66vw,440px);margin-top:12px}
  .intro>.sub{order:8;margin-top:22px;font-size:17px;line-height:1.45;color:var(--ink)}
  .pilot h2{font-size:clamp(27px,4.4vw,36px);font-weight:500}
- /* the three points: side by side on tablets, one under the other on phones, with a blue line between them */
- .points{gap:0;margin:24px auto 26px;max-width:780px}
- .points li{padding:0 8px}
+ .points{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:24px auto 26px;max-width:780px}
+ .points li{padding:14px 8px 15px}
+ .points li:nth-child(odd){border-left:0}
+ .points li:nth-child(n+3){border-top:2px solid #9db8f7}
  .points h3{font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.005em;text-wrap:balance}
  .points p{font-size:16px;line-height:1.42;margin-top:3px;max-width:none;padding:0 12px}
  .viewer{height:min(56vw,420px);margin-top:10px}
@@ -225,7 +234,7 @@ footer .word{font-size:20px;color:var(--ink)}
  .points li{padding:15px 0 16px}
  .points h3{font-size:19px}
  .points p{font-size:17px;max-width:21em;margin:3px auto 0;padding:0}
- .points li+li{border-left:0;border-top:2px solid #9db8f7}
+ .points li:nth-child(n+2){border-left:0;border-top:2px solid #9db8f7}
  .pilot form{grid-template-columns:1fr}
 }
 /* touch screens: no hover labels */
@@ -241,15 +250,15 @@ footer .word{font-size:20px;color:var(--ink)}
 <main id="top">
 <div class="wrap vision">
  <h1>Every design decision backed by physics.</h1>
- <p class="lead"><span>AdSim RAP predicts aerodynamics from your CAD.</span> <span>AdSim Suite takes a parametric aircraft through meshing and CFD.</span></p>
+ <p class="lead">Aerodynamics software for teams designing UAVs and small aircraft.</p>
 </div>
 
 <section class="rap" id="rap"><div class="wrap">
  <div class="flow">
   <div class="intro">
    <div class="id"><p class="what"><b>AdSim RAP</b></p><p class="full">Rapid Aerodynamic Prediction</p><p class="status">In development</p></div>
-   <h2>Simulate every design in seconds.</h2>
-   <p class="sub">Explore your design space before you run CFD or build a prototype.</p>
+   <h2>We’re building RAP so you can compare designs in hours, not&nbsp;weeks.</h2>
+   <p class="sub">Find the designs worth taking to CFD or a prototype.</p>
   </div>
   <figure class="pass" id="pass">
    <canvas id="rapc" role="img" aria-label="An aircraft turning through a line marked RAP. It is plain CAD on the left of the line and coloured by surface pressure on the right."></canvas>
@@ -266,9 +275,10 @@ footer .word{font-size:20px;color:var(--ink)}
   </div>
  </div>
  <ul class="points">
-  <li><h3>Seconds per flight condition</h3><p>Run full sweeps of speed, flow direction and altitude.</p></li>
+  <li><h3>Seconds to minutes per flight condition</h3><p>Run full sweeps of speed, flow direction and altitude.</p></li>
   <li><h3>No mesh to build</h3><p>RAP works directly on your CAD.</p></li>
-  <li><h3>Nothing to train</h3><p>No past simulations or test data needed from you.</p></li>
+  <li><h3>No model to train</h3><p>You don’t need past simulations or test data.</p></li>
+  <li><h3>Runs on your own computer</h3><p>Designed to need no cluster or cloud, so your CAD stays with you.</p></li>
  </ul>
  <a class="btn" href="#trial">Ask for a trial</a>
 </div></section>
@@ -295,7 +305,7 @@ footer .word{font-size:20px;color:var(--ink)}
 </div></section>
 
 <section class="pilot" id="trial"><div class="wrap">
- <div><h2>Ask for a RAP trial.</h2><p class="when">First trials are planned for 2027.</p></div>
+ <div><h2>Ask for a RAP trial.</h2><p class="when">First trials are planned for 2027. Before then, we’ll show how RAP compares with CFD and wind tunnel data.</p></div>
  <form data-send="trial">
   <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label>Name<input type="text" name="name" autocomplete="name" required></label>
